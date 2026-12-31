@@ -21,7 +21,7 @@ Changing the form itself requires editing `src/app.html` and running `npm run bu
 
 ## Existing HMS
 
-The HMS frontend is plain HTML, CSS, and JavaScript. To deploy its backend, configure Vercel with a private Google spreadsheet containing an `Events` tab with the header row `id,date,type,operator,payload,at`; enable the Google Sheets and Drive APIs; create a service account and share the spreadsheet with it; and set `SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`, and a `SESSION_SECRET` of at least 32 characters. Never commit credentials. Configure prices in Settings before recording visits or billing. Use synthetic patient data while testing.
+The HMS frontend is plain HTML, CSS, and JavaScript. To deploy its backend, configure Vercel with a private Google spreadsheet containing an `Events` tab with the header row `id,date,type,operator,payload,at`; enable the Google Sheets and Drive APIs; create a service account and share the spreadsheet with it; and set `SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`, and a `SESSION_SECRET` of at least 32 characters. Set `STAFF_EMAIL`, `STAFF_PASSWORD`, `DOCTOR_EMAIL`, and `DOCTOR_PASSWORD` for administrator accounts, or manage staff accounts through the spreadsheet account store. Never commit credentials or `.env` files. Configure prices in Settings before recording visits or billing. Use synthetic patient data while testing.
 
 The HMS supports two roles, append-only Sheets records, CSV preview/import, stock calculation, doctor price controls, patient/visit references, date reports, manual Excel download, and printable itemized bills. Records persist in Sheets across redeployments.
 

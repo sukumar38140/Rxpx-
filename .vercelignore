@@ -1,0 +1,12 @@
+# The billing form's finished page is standalone. Keep its source assets out of
+# the deployment while retaining the existing HMS frontend and serverless API.
+/*
+!index.html
+!hms.html
+!app.js
+!style.css
+!logo.png
+!sample.csv
+!api/
+!api/**
+!vercel.json

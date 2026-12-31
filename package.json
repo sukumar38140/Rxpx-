@@ -1,0 +1,16 @@
+{
+  "name": "rxpx-hms",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RxPx Hospitals HMS and standalone Pharmacy/Lab billing form.",
+  "scripts": {
+    "assets": "python3 tools/make_assets.py",
+    "build": "python3 tools/build.py"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "googleapis": "^144.0.0",
+    "pdf-lib": "1.17.1"
+  }
+}
