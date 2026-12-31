@@ -541,6 +541,8 @@ tbody tr:hover td { background: #fffaf6; }
   .password-field input { padding-right: 124px; }
   .login button.login-submit { height: 62px; font-size: 19px; }
   .login-note { font-size: 14px; }
+  .billing-module { min-height: calc(100vh - 180px); padding: 0; overflow: hidden; }
+  .billing-frame { width: 100%; height: calc(100vh - 180px); min-height: 720px; border: 0; background: #fff; }
   .app-shell { display: block; }
   .sidebar { position: fixed; z-index: 20; top: auto; bottom: 0; width: 100%; height: 64px; padding: 7px 8px; border-right: 0; border-top: 1px solid var(--line); }
   .sidebar-brand, .sidebar-footer { display: none; }

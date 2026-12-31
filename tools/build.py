@@ -1,4 +1,4 @@
-"""Build index.html: the billing page with everything it needs inside one file.
+"""Build billing.html: the billing page with everything it needs inside one file.
 
 Puts the two bill PDFs (templates/), the preview drawings and logo (assets/) and
 the pdf-lib library (node_modules/) into src/app.html, so the page works offline
@@ -43,9 +43,9 @@ def main() -> None:
     for key, value in parts.items():
         html = html.replace(key, value)
 
-    out = ROOT / "index.html"
+    out = ROOT / "billing.html"
     out.write_text(html, encoding="utf-8")
-    print(f"index.html  {len(html.encode('utf-8')) / 1024:.0f} KB")
+    print(f"billing.html  {len(html.encode('utf-8')) / 1024:.0f} KB")
 
 
 if __name__ == "__main__":

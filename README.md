@@ -1,15 +1,16 @@
 # RxPx Hospitals
 
-This workspace contains two applications:
+This workspace contains one HMS application with an attached billing module:
 
-- The **Pharmacy and Lab Billing Form** is the default page at [index.html](./index.html). It fills the RxPx bill templates, previews them, and supports printing or opening a filled PDF. It works offline and does not require login. It keeps patient details for the current browser session and the last bill number of each type in local storage; it does not upload bill data.
-- The existing **Hospital Management System** is available at [hms.html](./hms.html). It includes OP, IP, Pharmacy, Lab, Reports, and doctor settings.
+- [hms.html](./hms.html) or the workspace root is the HMS entry page and requires login.
+- [billing.html](./billing.html) is the Pharmacy and Lab billing module available inside HMS after login.
+- It fills the RxPx bill templates, previews them, and supports printing or opening a filled PDF.
 
 ## Billing form
 
-Open `index.html` in Chrome, or deploy the workspace to Vercel. Choose a Pharmacy or Lab bill, enter the patient and item details, then use **Open PDF** or **Print bill**. Print on A4 at 100% scale.
+Open the workspace root or `hms.html`, sign in to HMS, then choose **Billing**. Choose a Pharmacy or Lab bill, enter the patient and item details, then use **Open PDF** or **Print bill**. Print on A4 at 100% scale.
 
-The source page is `src/app.html`; the bill PDFs, preview drawings, and logo are in `templates/` and `assets/`. To rebuild the standalone `index.html` after changing a template:
+The source page is `src/app.html`; the bill PDFs, preview drawings, and logo are in `templates/` and `assets/`. To rebuild the attached `billing.html` after changing a template:
 
 ```
 npm install
