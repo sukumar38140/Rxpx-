@@ -54,6 +54,32 @@ async function api(body){
     if(body.action==='logout'){sessionStorage.removeItem('demo-role');return {ok:true}};
     if(body.action==='save'){
       const events=demoEvents();
+      if(events.some(e=>e.id===body.requestId))return {ok:true,ref:events.find(e=>e.id===body.requestId).ref};
+      const type=body.type,data=body.data||{};
+      if(['Price','Correction'].includes(type)&&sessionStorage.getItem('demo-role')!== 'doctor')throw Error('Doctor only');
+      if(!['OP','IP','Pharmacy','Lab','Purchase','Price','Correction','Payment'].includes(type))throw Error('Invalid record type');
+      if(type==='Purchase'){
+        if(!Array.isArray(data.items)||!data.items.length||!data.supplier||!data.invoice)throw Error('Supplier, invoice and items required');
+        if(events.some(e=>e.type==='Purchase'&&String(e.supplier).toLowerCase()===String(data.supplier).toLowerCase()&&e.invoice===data.invoice))throw Error('Duplicate supplier invoice');
+        if(data.items.some(i=>!i.medicine||!i.batch||!(Number(i.quantity)>0)||!Number.isFinite(Number(i.cost))||Number(i.cost)<0))throw Error('Invalid stock row');
+      }
+      if(type==='OP'&&!data.name)throw Error('Patient name required');
+      if(['IP','Lab','Pharmacy'].includes(type)&&!events.some(e=>e.type==='OP'&&e.uhid===data.uhid))throw Error('Unknown UHID');
+      if(type==='IP'&&!events.some(e=>e.type==='OP'&&e.ref===data.op&&e.uhid===data.uhid))throw Error('Invalid OP link');
+      if(type==='Price'&&(!data.item||!Number.isFinite(Number(data.amount))||Number(data.amount)<0))throw Error('Invalid price');
+      if(type==='Pharmacy'){
+        const stock=events.filter(e=>e.type==='Purchase').flatMap(e=>e.items||[]).filter(i=>i.medicine===data.item&&i.batch===data.batch&&i.expiry>=day()).reduce((sum,i)=>sum+Number(i.quantity),0)-events.filter(e=>e.type==='Pharmacy'&&e.item===data.item&&e.batch===data.batch).reduce((sum,e)=>sum+Number(e.quantity),0);
+        if(!(Number(data.quantity)>0)||Number(data.quantity)>stock)throw Error('Insufficient usable stock');
+      }
+      if(['OP','IP','Lab','Pharmacy'].includes(type)){
+        const priceKey=type==='OP'?'OP consultation':data.item;
+        const price=[...events].reverse().find(e=>e.type==='Price'&&e.item===priceKey);
+        if(!price)throw Error('Doctor must configure price: '+priceKey);
+        data.amount=Number(price.amount)*Number(type==='Pharmacy'?data.quantity:1);
+        data.tax=Number(price.tax||0);
+        data.total=Math.round(data.amount*(1+data.tax/100)*100)/100;
+      }
+      if(type==='OP'&&!data.uhid)data.uhid='UHID-'+crypto.randomUUID().slice(0,12);
       const ref=body.type+'-'+day().replaceAll('-','')+'-'+crypto.randomUUID().slice(0,12);
       events.push({id:body.requestId,date:day(),type:body.type,operator:body.operator,ref,...body.data,at:new Date().toISOString()});
       saveEvents(events);

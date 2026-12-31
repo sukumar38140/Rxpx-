@@ -6,7 +6,8 @@
   "description": "RxPx Hospitals HMS and standalone Pharmacy/Lab billing form.",
   "scripts": {
     "assets": "python3 tools/make_assets.py",
-    "build": "python3 tools/build.py"
+    "build": "python3 tools/build.py",
+    "check": "node --check app.js && node --check api/hms.js && npm run build"
   },
   "dependencies": {
     "exceljs": "^4.4.0",
